@@ -76,9 +76,9 @@ days.forEach(date => {
     if (date.ofMonth == 0){
         text += `<td><div class="content otherMonth">${date.ofMonth}</div></td>`;
     }else if (date.ofMonth == dayNum){
-        text += `<td onclick="view(${date.ofMonth})"><div class="content today">${date.ofMonth}</div></td>`;
+        text += `<td onclick="view(${date.ofMonth})"><div class="content today" id="d${date.ofMonth}">${date.ofMonth}</div></td>`;
     }else{
-        text += `<td onclick="view(${date.ofMonth})"><div class="content">${date.ofMonth}</div></td>`;  
+        text += `<td onclick="view(${date.ofMonth})"><div class="content" id="d${date.ofMonth}">${date.ofMonth}</div></td>`;  
     }
     // console.log(date.ofWeek);
     if (date.ofWeek == 6){

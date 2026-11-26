@@ -12,7 +12,11 @@ const fields = [...form.querySelectorAll('input, textarea')];
 let editingId = null;
 let busy = false;
 
-var colour = [];
+// in calendar
+var calTemplate = document.querySelector("#inCalTemplate");
+var calendar = document.querySelector("#calendar");
+var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var thisMonth = document.querySelector("#month");
 
 function setBusy(value) {
   busy = value;
@@ -77,8 +81,6 @@ async function loadItems() {
     const fragment = document.createDocumentFragment();
     const viewerFragment = document.createDocumentFragment();
     for (const item of items) {
-      colour.push([item.colour[0], item.colour[1], (70 + (3 - item.energy)*10)]);
-
       const node = template.content.cloneNode(true);
       node.querySelector('article').dataset.itemId = item._id;
       node.querySelector('article').classList.add(item.activityType);
@@ -105,13 +107,23 @@ async function loadItems() {
       viewNode.querySelector('article').classList.add(item.activityType);
       viewNode.querySelector('article').style.setProperty('--l', `${70+(3-item.energy)*10}%`);
       viewNode.querySelector('.activityName').textContent = item.activityName;
-      viewNode.querySelector('.activityType').textContent = item.activityType;
+      viewNode.querySelector('.desc').textContent = item.desc;
       viewNode.querySelector('.energy').textContent = item.energy;
       const addButton = viewNode.querySelector('.addToCal');
       addButton.setAttribute('aria-label', `Add ${item.activityName}: ${item.activityType}`);
-      addButton.setAttribute('onclick', `addToCal("${item._id}")`);
+      addButton.setAttribute('onclick', `addToCal("${item._id}", "${document.getElementById('date').innerHTML}")`);
       addButton.disabled = busy;
       viewerFragment.append(viewNode);
+
+      const inCalNode = calendar.querySelector(`[data-item-id="${item._id}"]`);
+      if (inCalNode !== null){
+        // console.log(item.activityName);
+        inCalNode.classList.add(item.activityType);
+        inCalNode.style.setProperty('--size', item.energy);
+        inCalNode.querySelector('.activityName').textContent = item.activityName;
+      }else{
+        console.log(item.activityName);
+      }
     }
     resumeItems.replaceChildren(fragment);
     tasks.replaceChildren(viewerFragment);
@@ -121,6 +133,30 @@ async function loadItems() {
   } catch (error){
     console.log(error);
     resumeStatus.textContent = 'Unable to load activities. Please refresh the page to try again.';
+    return false;
+  }
+}
+
+async function loadDateItems() {
+  try {
+    const response = await fetch('/api/date-items');
+    if (!response.ok) throw new Error('Unable to load activities. Please try again later.');
+    const items = await response.json();
+    for(const item of items){
+      const calNode = calTemplate.content.cloneNode(true);
+      if (months[item.date.month] == thisMonth.innerHTML){
+        calNode.querySelector('article').dataset.itemId = item._id;
+        calNode.querySelector(".task").dataset.itemId = item.task;
+        var findDay = calendar.querySelector(`#d${item.date.day}`);
+
+        findDay.append(calNode);
+      }
+    }
+
+    loadItems();
+  }catch (error){
+    console.log(error);
+    // resumeStatus.textContent = 'Unable to load activities. Please refresh the page to try again.';
     return false;
   }
 }
@@ -192,4 +228,5 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
-loadItems();
+loadDateItems();
+// loadItems();

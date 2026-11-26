@@ -27,7 +27,7 @@
       </div>
       <div class="field">
         <label for="activityType">Type</label>
-        <input id="activityType" name="activityType" type="text" required maxlength="100" aria-describedby="activityType-error">
+        <input id="activityType" name="activityType" type="text" required maxlength="100" placeholder="chore, errand, schoolwork" aria-describedby="activityType-error">
         <span class="error" id="activityType-error"></span>
       </div>
       <div class="field">
@@ -84,7 +84,7 @@
   <template id="task-template">
     <article class="experience">
       <h3 class="activityName"></h3>
-      <p class="activityType"></p>
+      <p class="desc"></p>
       <p class="energy"></p>
       <div class="item-actions">
         <button class="addToCal" type="button">Add</button>
@@ -93,7 +93,7 @@
   </template>
 
   <template id="inCalTemplate">
-    <article class="experience">
+    <article class="onCal">
       <div class="task">
         <p class="activityName"></p>
       </div>

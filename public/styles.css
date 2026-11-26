@@ -1,5 +1,6 @@
 :root{
     --l: 70;
+    --size: 1;
 }
 
 * {
@@ -128,27 +129,36 @@ body{
 main{
     grid-column: span 10;
     text-align: center;
-    background: SteelBlue;
+    background: skyblue;
     min-height: 100vh;
     padding-bottom: 3em;
 }
 #calendar{
     width: 80%;
     margin-left: 8.3vw;
-    border: 1px solid;
     border-spacing: 0;
     border-radius: 1em;
     overflow: hidden;
-    background: AliceBlue;
+    background: royalblue;
+    padding: 1em 0;
+}
+th{
+    border-radius: 1rem;
+    border: 1px solid RoyalBlue;
+    background: aliceblue;
 }
 td{
+    border-radius: 1rem;
+    overflow: hidden;
     border: 1px solid RoyalBlue;
+    background: aliceblue;
     text-align: left;
     padding: 0;
 }
 .content{
     display: grid;
     grid-template-rows: repeat(4, 1fr);
+    padding-left: 0.5em;
 }
 .today{
     background: DeepSkyBlue;
@@ -195,10 +205,25 @@ input, select, button{
 
 .chore{
     background: hsl(190, 70%, var(--l));
+    color: royalblue;
 }
 .errand{
     background: hsl(335, 70%, var(--l));
+    color: darkmagenta;
 }
 .schoolwork{
     background: hsl(150, 40%, var(--l));
+    color: darkgreen;
+}
+
+.onCal{
+    border-radius: 5px;
+    text-overflow: ellipsis;
+    grid-row: span var(--size);
+    width: inherit;
+}
+
+.task{
+    width: fit-content;
+    height: fit-content;
 }
