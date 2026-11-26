@@ -12,6 +12,8 @@ const fields = [...form.querySelectorAll('input, textarea')];
 let editingId = null;
 let busy = false;
 
+var colour = [];
+
 function setBusy(value) {
   busy = value;
   submitButton.disabled = value;
@@ -75,8 +77,12 @@ async function loadItems() {
     const fragment = document.createDocumentFragment();
     const viewerFragment = document.createDocumentFragment();
     for (const item of items) {
+      colour.push([item.colour[0], item.colour[1], (70 + (3 - item.energy)*10)]);
+
       const node = template.content.cloneNode(true);
       node.querySelector('article').dataset.itemId = item._id;
+      node.querySelector('article').classList.add(item.activityType);
+      node.querySelector('article').style.setProperty('--l', `${70+(3-item.energy)*10}%`);
       node.querySelector('.activityName').textContent = item.activityName;
       node.querySelector('.activityType').textContent = item.activityType;
       // node.querySelector('.energy').textContent = item.energy;
@@ -96,18 +102,21 @@ async function loadItems() {
 
       const viewNode = taskTemplate.content.cloneNode(true);
       viewNode.querySelector('article').dataset.itemId = item._id;
+      viewNode.querySelector('article').classList.add(item.activityType);
+      viewNode.querySelector('article').style.setProperty('--l', `${70+(3-item.energy)*10}%`);
       viewNode.querySelector('.activityName').textContent = item.activityName;
       viewNode.querySelector('.activityType').textContent = item.activityType;
       viewNode.querySelector('.energy').textContent = item.energy;
       const addButton = viewNode.querySelector('.addToCal');
       addButton.setAttribute('aria-label', `Add ${item.activityName}: ${item.activityType}`);
+      addButton.setAttribute('onclick', `addToCal("${item._id}")`);
       addButton.disabled = busy;
       viewerFragment.append(viewNode);
     }
     resumeItems.replaceChildren(fragment);
     tasks.replaceChildren(viewerFragment);
     resumeStatus.textContent = items.length ? '' : 'No activities yet';
-    dateStatusStatus.textContent = items.length ? '' : 'No activities yet. Add activites to your list and they will appear here';
+    dateStatus.textContent = items.length ? '' : 'No activities yet. Add activites to your list and they will appear here';
     return true;
   } catch (error){
     console.log(error);

@@ -62,6 +62,8 @@
     <header class="resume-header">
       <h2 id="date"></h2>
     </header>
+    <div id="date-included-status" role="status" aria-live="polite">Loading Activities…</div>
+    <div id="dayHolder"></div>
     <div id="date-status" role="status" aria-live="polite">Loading Activities…</div>
     <div id="tasklistHolder"></div>
     <button class="secondary" onclick="document.getElementById('view').classList.add('hide')">Back</button>
@@ -92,7 +94,7 @@
 
   <template id="inCalTemplate">
     <article class="experience">
-      <div class="activity">
+      <div class="task">
         <p class="activityName"></p>
       </div>
     </article>

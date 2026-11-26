@@ -89,13 +89,3 @@ text += "</tr>";
 
 // paste
 table.innerHTML = text;
-
-// ---------- check if there are any activities ----------
-var taskCount = document.querySelectorAll("li").length;
-
-if (taskCount > 0){
-    var noTasks = document.getElementById("noTasks");
-    noTasks.style.display = "none";
-    var tasks = document.getElementById("tasks");
-    tasks.style.display = "block";
-}
