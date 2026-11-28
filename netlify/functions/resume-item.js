@@ -54,6 +54,11 @@ export default async (request) => {
       return Response.json({ error: "Syntax Error, check JSON format." }, { status: 400 });
     }
     return Response.json( { error: "Server Error." },{ status: 500 });
+  }finally{
+    if (process.env.NETLIFY_DEV === 'true') {
+        await mongoose.connection.close()
+            .catch(error => console.error('Local MongoDB close failed:', error.name))
+    }
   }
 };
 

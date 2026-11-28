@@ -13,6 +13,11 @@ export default async (request) => {
   } catch (error) {
     console.error('Resume API error:', error.name);
     return Response.json({ error: 'Unable to process the request. Please try again later.' }, { status: 500 });
+  }finally{
+    if (process.env.NETLIFY_DEV === 'true') {
+        await mongoose.connection.close()
+            .catch(error => console.error('Local MongoDB close failed:', error.name))
+    }
   }
 };
 
