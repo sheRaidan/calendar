@@ -11,6 +11,7 @@ export const ResumeItem = mongoose.models.ResumeItem || mongoose.model('ResumeIt
 
 const dateItemSchema = new mongoose.Schema({
   task: { type: String, required: true, trim: true, maxlength: 100 },
+  size: { type: Number, required: true, min: 1, max: 3, validate: Number.isInteger },
   date: {
     month: {type: Number, required: true, min: 0, max: 11, validate: Number.isInteger},
     day: {type: Number, required: true, min: 1, max: 31, validate: Number.isInteger}

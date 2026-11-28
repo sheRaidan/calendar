@@ -7,7 +7,7 @@ export async function connectDatabase() {
   if (!connectionPromise) {
     const uri = process.env.MONGODB_URI;
     if (!uri) throw new Error('MONGODB_URI is not configured');
-    connectionPromise = mongoose.connect(uri).finally(() => {
+    connectionPromise = mongoose.connect(uri, {maxPoolSize: 5}).finally(() => {
       connectionPromise = undefined;
     });
   }

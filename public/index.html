@@ -62,8 +62,10 @@
     <header class="resume-header">
       <h2 id="date"></h2>
     </header>
+    <!-- <h3>Activities Today</h3>
     <div id="date-included-status" role="status" aria-live="polite">Loading Activities…</div>
-    <div id="dayHolder"></div>
+    <div id="dayHolder"></div> -->
+    <h3>Activity List</h3>
     <div id="date-status" role="status" aria-live="polite">Loading Activities…</div>
     <div id="tasklistHolder"></div>
     <button class="secondary" onclick="document.getElementById('view').classList.add('hide')">Back</button>
@@ -88,6 +90,17 @@
       <p class="energy"></p>
       <div class="item-actions">
         <button class="addToCal" type="button">Add</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="viewCalTemplate">
+    <article class="experience">
+      <h3 class="activityName"></h3>
+      <p class="desc"></p>
+      <p class="energy"></p>
+      <div class="item-actions">
+        <button class="delete-item secondary" type="button">Delete</button>
       </div>
     </article>
   </template>

@@ -1,11 +1,18 @@
 const form = document.querySelector('#resume-form');
 const formStatus = document.querySelector('#form-status');
+
 const resumeStatus = document.querySelector('#resume-status');
 const resumeItems = document.querySelector('#resume-items');
 const template = document.querySelector('#resume-item-template');
+
 const dateStatus = document.querySelector('#date-status');
 const tasks = document.querySelector('#tasklistHolder');
 const taskTemplate = document.querySelector('#task-template');
+
+const dateIncludedStatus = document.querySelector('#date-included-status');
+const tasksIncluded = document.querySelector('#dayHolder');
+const viewCalTemplate = document.querySelector('#viewCalTemplate');
+
 const submitButton = form.querySelector('button[type="submit"]');
 const cancelEditButton = document.querySelector('#cancel-edit');
 const fields = [...form.querySelectorAll('input, textarea')];
@@ -18,7 +25,9 @@ var calendar = document.querySelector("#calendar");
 var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var thisMonth = document.querySelector("#month");
 
-function setBusy(value) {
+var tasksPerDay = [];
+
+export function setBusy(value) {
   busy = value;
   submitButton.disabled = value;
   cancelEditButton.disabled = value;
@@ -80,6 +89,7 @@ async function loadItems() {
     const items = await response.json();
     const fragment = document.createDocumentFragment();
     const viewerFragment = document.createDocumentFragment();
+    const inCalFragment = document.createDocumentFragment();
     for (const item of items) {
       const node = template.content.cloneNode(true);
       node.querySelector('article').dataset.itemId = item._id;
@@ -111,7 +121,7 @@ async function loadItems() {
       viewNode.querySelector('.energy').textContent = item.energy;
       const addButton = viewNode.querySelector('.addToCal');
       addButton.setAttribute('aria-label', `Add ${item.activityName}: ${item.activityType}`);
-      addButton.setAttribute('onclick', `addToCal("${item._id}", "${document.getElementById('date').innerHTML}")`);
+      // addButton.setAttribute('onclick', `addToCal("${item._id}", "${document.getElementById('date').value}")`);
       addButton.disabled = busy;
       viewerFragment.append(viewNode);
 
@@ -119,14 +129,33 @@ async function loadItems() {
       if (inCalNode !== null){
         // console.log(item.activityName);
         inCalNode.classList.add(item.activityType);
-        inCalNode.style.setProperty('--size', item.energy);
+        inCalNode.style.setProperty('--l', `${70+(3-item.energy)*10}%`);
         inCalNode.querySelector('.activityName').textContent = item.activityName;
+
+        // console.log(tasksPerDay);
+        // tasksPerDay = [];
+
+        // const viewIncludedNode = viewCalTemplate.content.cloneNode(true);
+        // viewIncludedNode.querySelector('article').dataset.itemId = item._id;
+        // viewIncludedNode.querySelector('article').classList.add(item.activityType);
+        // viewIncludedNode.querySelector('article').style.setProperty('--l', `${70+(3-item.energy)*10}%`);
+        // viewIncludedNode.querySelector('.activityName').textContent = item.activityName;
+        // viewIncludedNode.querySelector('.desc').textContent = item.desc;
+        // viewIncludedNode.querySelector('.energy').textContent = item.energy;
+        // // const deleteIncludedButton = viewNode.querySelector('.delete-item');
+        // // deleteIncludedButton.setAttribute('aria-label', `Delete ${item.activityName}: ${item.activityType}`);
+        // // deleteIncludedButton.disabled = busy;
+        // inCalFragment.append(viewIncludedNode);
+
+        // dateIncludedStatus.textContent = '';
       }else{
         console.log(item.activityName);
+        // dateIncludedStatus.textContent = 'No activities scheduled today. Add from the list below';
       }
     }
     resumeItems.replaceChildren(fragment);
     tasks.replaceChildren(viewerFragment);
+    // tasksIncluded.replaceChildren(inCalFragment);
     resumeStatus.textContent = items.length ? '' : 'No activities yet';
     dateStatus.textContent = items.length ? '' : 'No activities yet. Add activites to your list and they will appear here';
     return true;
@@ -146,10 +175,15 @@ async function loadDateItems() {
       const calNode = calTemplate.content.cloneNode(true);
       if (months[item.date.month] == thisMonth.innerHTML){
         calNode.querySelector('article').dataset.itemId = item._id;
+        calNode.querySelector('article').style.gridRow = `span ${item.size}`;
         calNode.querySelector(".task").dataset.itemId = item.task;
         var findDay = calendar.querySelector(`#d${item.date.day}`);
 
         findDay.append(calNode);
+
+        // if (calNode.querySelector('article').innerHTML.includes(item._id)){
+        //   tasksPerDay.push(item.task);
+        // }
       }
     }
 

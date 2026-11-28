@@ -1,6 +1,5 @@
 :root{
     --l: 70;
-    --size: 1;
 }
 
 * {
@@ -154,11 +153,14 @@ td{
     background: aliceblue;
     text-align: left;
     padding: 0;
+    max-width: 0.95vw;
+    vertical-align: top;
 }
 .content{
     display: grid;
     grid-template-rows: repeat(4, 1fr);
     padding-left: 0.5em;
+    /* height: 10em; */
 }
 .today{
     background: DeepSkyBlue;
@@ -217,13 +219,18 @@ input, select, button{
 }
 
 .onCal{
-    border-radius: 5px;
     text-overflow: ellipsis;
-    grid-row: span var(--size);
-    width: inherit;
+    margin-left: -0.5em;
+    /* height: 100%; */
 }
-
 .task{
-    width: fit-content;
-    height: fit-content;
+    border-radius: 5px;
+    padding: 5px;
+    /* grid-row: span 2; */
 }
+/* .big{
+    grid-row: span 3;
+}
+.small{
+    grid-row: span 1;
+} */
