@@ -81,6 +81,8 @@ function addToCal(id, size, date){
   } finally {
     // setBusy(false);
   }
+
+  popup.classList.add("hide");
 }
 
 // ---------- view particular activity ----------
